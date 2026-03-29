@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ на кухню</title>
+</head>
+<body>
+    <h1>Заказ для кухни</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Блюдо</th>
+            <th>Количество</th>
+            <th>Цена за шт.</th>
+            <th>Сумма</th>
+        </tr>
+        {% for dish_id, qty in order.items() %}
+        <tr>
+            <td>{{ menu[dish_id].name }}</td>
+            <td>{{ qty }}</td>
+            <td>{{ menu[dish_id].price }} руб.</td>
+            <td>{{ menu[dish_id].price * qty }} руб.</td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="3" align="right"><strong>Итого:</strong></td>
+            <td><strong>{{ total }} руб.</strong></td>
+        </tr>
+    </table>
+
+    <br><a href="{{ url_for('index') }}">Вернуться к заказу</a>
+</body>
+</html>
